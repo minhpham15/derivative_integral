@@ -6,6 +6,14 @@
 show_expr(const(C)) :- write(C).
 show_expr(var(X))   :- write(X).
 
+show_expr(mul(const(-1), E)) :-
+    write('-'),
+    (   E = add(_,_)
+    ;   E = sub(_,_)
+    ->  write('('), show_expr(E), write(')')
+    ;   show_expr(E)
+    ).
+
 show_expr(add(A,B)) :-
     write('('),
     show_expr(A),
@@ -38,7 +46,7 @@ show_expr(pow(E,N)) :-
     write('('),
     show_expr(E),
     write('^'),
-    write(N),
+    show_expr(N),
     write(')').
 
 show_expr(exp(E)) :-
