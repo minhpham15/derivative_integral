@@ -46,7 +46,9 @@ show_expr(pow(E,N)) :-
     write('('),
     show_expr(E),
     write('^'),
-    show_expr(N),
+    (   number(N) -> write(N)
+    ;   show_expr(N)
+    ),
     write(')').
 
 show_expr(exp(E)) :-
@@ -66,6 +68,11 @@ show_expr(sin(E)) :-
 
 show_expr(cos(E)) :-
     write('cos('),
+    show_expr(E),
+    write(')').
+
+show_expr(sqrt(E)) :-
+    write('sqrt('),
     show_expr(E),
     write(')').
 

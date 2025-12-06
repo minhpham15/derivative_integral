@@ -11,7 +11,7 @@ Dự án này là một hệ thống tính toán đạo hàm và tích phân t�
 ### Các toán tử và hàm được hỗ trợ
 
 - Phép toán: `+`, `-`, `*`, `/`, `^` (lũy thừa)
-- Hàm số: `sin()`, `cos()`, `ln()`, `exp()`
+- Hàm số: `sin()`, `cos()`, `ln()`, `exp()`, `sqrt()` (căn bậc 2)
 - Biến: `x`
 - Hằng số: số nguyên và số thực
 - Dấu ngoặc: `()` để nhóm biểu thức
@@ -21,6 +21,7 @@ Dự án này là một hệ thống tính toán đạo hàm và tích phân t�
 - `x^3 + 5*x`
 - `sin(x) * cos(x)`
 - `4^x`
+- `sqrt(x)`
 - `ln(x) / x`
 - `(x^2 + 3*x + 1) / (x + 1)`
 

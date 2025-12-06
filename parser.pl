@@ -57,6 +57,9 @@ atom(ln(E)) -->
 atom(exp(E)) -->
     "exp", ws, "(", ws, expr(E), ws, ")".
 
+atom(sqrt(E)) -->
+    "sqrt", ws, "(", ws, expr(E), ws, ")".
+
 atom(Ast) -->
       "(", ws, expr(Ast), ws, ")"
     ; "x", { Ast = var(x) }

@@ -85,5 +85,24 @@ intg(pow(const(A), X), X, div(pow(const(A), X), ln(const(A))), [intg_ax]) :-
     A > 0, A =\= 1,
     atom(X).
 
+% Nguyên hàm của căn bậc 2: integral(sqrt(x))dx = (2/3) * x^(3/2)
+% Biểu diễn x^(3/2) = x * sqrt(x)
+intg(sqrt(var(X)), X, mul(div(const(2), const(3)), mul(var(X), sqrt(var(X)))), [intg_sqrt]) :-
+    atom(X).
+
+% Nguyên hàm của 1/sqrt(x): integral(1/sqrt(x))dx = 2*sqrt(x)
+intg(div(const(1), sqrt(var(X))), X, mul(const(2), sqrt(var(X))), [intg_1_sqrt]) :-
+    atom(X).
+
+% Nguyên hàm của 1/(k*sqrt(x)): integral(1/(k*sqrt(x)))dx = (2/k)*sqrt(x)
+intg(div(const(1), mul(const(K), sqrt(var(X)))), X, mul(div(const(2), const(K)), sqrt(var(X))), [intg_1_ksqrt]) :-
+    number(K),
+    K =\= 0,
+    atom(X).
+
+% Nguyên hàm của k/sqrt(x): integral(k/sqrt(x))dx = 2*k*sqrt(x)
+intg(div(const(K), sqrt(var(X))), X, mul(mul(const(2), const(K)), sqrt(var(X))), [intg_k_sqrt]) :-
+    number(K),
+    atom(X).
 
     

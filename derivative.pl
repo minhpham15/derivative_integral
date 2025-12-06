@@ -42,16 +42,27 @@ d(mul(E1, E2), X, add(mul(DE1, E2), mul(E1, DE2)), [d_product|Trace]) :-
     d(E2, X, DE2, TE2),
     append(TE1, TE2, Trace).
 
-% Đạo hàm của thương
+% Đạo hàm của 1/x: d(1/x) = -1/x^2
+d(div(const(1), var(X)), X, div(const(-1), pow(var(X), 2)), [d_reciprocal]) :-
+    atom(X).
+
+% Đạo hàm của thương (quy tắc tổng quát - đặt sau các quy tắc đặc biệt)
 d(div(E1, E2), X, div(sub(mul(DE1, E2), mul(E1, DE2)), pow(E2, 2)), [d_quotient|Trace]) :-
     d(E1, X, DE1, TE1),
     d(E2, X, DE2, TE2),
     append(TE1, TE2, Trace).
 
-% Đạo hàm của lũy thừa
+% Đạo hàm của lũy thừa: d(x^n) = n*x^(n-1)
+% Hỗ trợ cả pow(var(X), const(N)) và pow(var(X), N)
+d(pow(var(X), const(N)), X, mul(const(N), pow(var(X), const(N1))), [d_power]) :- 
+    number(N),
+    N =\= 0,
+    atom(X),
+    N1 is N - 1.
 d(pow(var(X), N), X, mul(const(N), pow(var(X), N1)), [d_power]) :- 
     number(N),
-    N =\= 0, 
+    N =\= 0,
+    atom(X),
     N1 is N - 1.
 
 % Đạo hàm của a^x (với a là hằng số)
@@ -74,4 +85,8 @@ d(sin(E), X, mul(cos(E), DE), [d_sin|Trace]) :-
 
 % Đạo hàm của hàm cos
 d(cos(E), X, mul(mul(const(-1), sin(E)), DE), [d_cos|Trace]) :-
+    d(E, X, DE, Trace).
+
+% Đạo hàm của căn bậc 2: d(sqrt(u)) = d(u) / (2*sqrt(u))
+d(sqrt(E), X, div(DE, mul(const(2), sqrt(E))), [d_sqrt|Trace]) :-
     d(E, X, DE, Trace).
