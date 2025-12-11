@@ -6,14 +6,14 @@ Dự án này là một hệ thống tính toán đạo hàm và tích phân t�
 
 ### Tính năng chính
 
-- **Tính đạo hàm, tích phân**: Hỗ trợ các quy tắc đạo hàm, tích phân cơ bản như đạo hàm của tổng, tích, thương, lũy thừa, hàm lượng giác, hàm mũ, logarit...
+- **Tính đạo hàm, nguyên hàm**: Hỗ trợ các quy tắc đạo hàm, tích phân cơ bản như đạo hàm của tổng, tích, thương, lũy thừa, hàm lượng giác, hàm mũ, logarit...
 
 ### Các toán tử và hàm được hỗ trợ
 
 - Phép toán: `+`, `-`, `*`, `/`, `^` (lũy thừa)
 - Hàm số: `sin()`, `cos()`, `ln()`, `exp()`, `sqrt()` (căn bậc 2)
 - Biến: `x`
-- Hằng số: số nguyên và số thực
+- Hằng số: số nguyên
 - Dấu ngoặc: `()` để nhóm biểu thức
 
 ### Ví dụ biểu thức

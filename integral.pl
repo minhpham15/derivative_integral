@@ -21,15 +21,29 @@
      number(C),
      intg(E, X, IE, Trace).
 
+% Nguyên hàm của một biểu thức chia cho hằng số
+intg(div(E, const(C)), X, div(IE, const(C)), [intg_const_div|Trace]) :-
+    number(C),
+    C =\= 0,
+    intg(E, X, IE, Trace).
+
 % Nguyên hàm của hằng số
-intg(const(C), X, mul(const(C), X), [intg_const]) :- 
+intg(const(C), X, mul(const(C), var(X)), [intg_const]) :- 
     atom(X).
 
 % Nguyên hàm của lũy thừa
+% Xử lý trường hợp N là const(C)
+intg(pow(var(X), const(N)), X, div(pow(var(X), const(N1)), const(N1)), [intg_power]) :- 
+    number(N),
+    N =\= -1,
+    N1 is N + 1,
+    atom(X).
+% Xử lý trường hợp N là số trực tiếp
 intg(pow(var(X), N), X, div(pow(var(X), N1), const(N1)), [intg_power]) :- 
     number(N),
     N =\= -1,
-    N1 is N + 1.
+    N1 is N + 1,
+    atom(X).
 
 % Nguyên hàm lũy thừa của hàm tuyến tính
 intg(pow(add(mul(const(A), var(X)), const(B)), N), X, div(pow(add(mul(const(A), var(X)), const(B)), N1), mul(const(A), N1)), [intg_pow_linear]) :- 
